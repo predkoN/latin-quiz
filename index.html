@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f2f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Латынь · Тема 1</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SywSs1s7B2DZteMBw290agPySwJdlnoOlOzQtYesfHzrrYYetpR514sPEJIjUXgtOHnitOSMwsr6UmP7lFnM9ySahokaWzNYb_-BMfFnL5vNf_OPvsI1QykydLMXXgurYcG4zWu5EvMtCbKBp3DL6N2jeAGtDLVWk_hqsdh2hQntVDDY4gQUDOXd6a1bLusHHaYdY5SvFr-6qCXjlrGspXairgRAc1CRYdqUvz9dzc3o1cQnMwt4bbb7QO74p6M1D5EZPhweCjhLtvQSKC0R8QFjkWvqj-B7EFsSxf6yufDMFWRVcDEa5lzfDqjfb4yq" charset="UTF-8"></script><style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #111111;
+      --muted: #6e6e73;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --ok: #1b8a3e;
+      --ok-bg: rgba(27, 138, 62, 0.12);
+      --bad: #c92a2a;
+      --bad-bg: rgba(201, 42, 42, 0.12);
+      --border: rgba(60, 60, 67, 0.14);
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: max(14px, env(safe-area-inset-top)) 14px calc(78px + env(safe-area-inset-bottom));
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(118, 118, 128, 0.14);
+      padding: 3px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--card);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .progress {
+      height: 6px;
+      background: rgba(118, 118, 128, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress > div {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 18px 34px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .q-text {
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.38;
+      cursor: pointer;
+    }
+
+    .opt-key {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .opt.correct { background: var(--ok-bg); border-color: rgba(27, 138, 62, 0.45); }
+    .opt.correct .opt-key { background: var(--ok); color: #fff; }
+    .opt.wrong { background: var(--bad-bg); border-color: rgba(201, 42, 42, 0.45); }
+    .opt.wrong .opt-key { background: var(--bad); color: #fff; }
+
+    .feedback {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad); }
+
+    .watermark {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-size: 10px;
+      color: rgba(60, 60, 67, 0.32);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      grid-column: span 2;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: none;
+      position: relative;
+    }
+
+    .panel.active { display: block; }
+
+    .err-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .err-item:last-child { border-bottom: none; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .setting-row:last-of-type { border-bottom: none; }
+
+    .tabbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(249, 249, 251, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .tabbar button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .tabbar button.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">Латынь · Тема 1</div>
+      <button class="icon-btn" id="resetTopBtn" type="button">Очистить</button>
+    </header>
+
+    <div id="quizView">
+      <div class="segmented" role="tablist">
+        <button id="modeAll" class="active" type="button">Вся тема (49)</button>
+        <button id="modeSlice" type="button">Срез (20)</button>
+      </div>
+
+      <div class="meta">
+        <span id="counterText">Вопрос 1 из 49</span>
+        <span class="pill" id="scorePill">0/0 верно</span>
+      </div>
+
+      <div class="progress"><div id="progressBar"></div></div>
+
+      <section class="card" id="cardSection">
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackBox"></div>
+        <span class="watermark">By Termitnov</span>
+      </section>
+
+      <div class="actions">
+        <button class="btn" id="resetBtn" type="button">Начать заново</button>
+        <button class="btn" id="shuffleBtn" type="button">Перемешать вопросы</button>
+        <button class="btn primary" id="nextBtn" type="button">Следующий вопрос</button>
+      </div>
+    </div>
+
+    <section class="panel" id="errorsView">
+      <h2 style="margin:0 0 10px;font-size:18px;">Ошибки</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;" id="errorsSummary">Ошибок пока нет.</p>
+      <div id="errorsList"></div>
+      <button class="btn primary" id="retryErrorsBtn" type="button" style="margin-top:14px;display:none;">Повторить ошибки</button>
+      <span class="watermark">By Termitnov</span>
+    </section>
+
+    <section class="panel" id="settingsView">
+      <h2 style="margin:0 0 10px;font-size:18px;">Настройки</h2>
+      <div class="setting-row">
+        <span>Перемешивать варианты ответа</span>
+        <input type="checkbox" id="shuffleOptsToggle" checked />
+      </div>
+      <div class="setting-row">
+        <span>Автопереход после верного ответа</span>
+        <input type="checkbox" id="autoNextToggle" />
+      </div>
+      <div class="actions" style="margin-top:14px;">
+        <button class="btn" id="exportBtn" type="button">Экспорт JSON</button>
+        <button class="btn" id="importBtn" type="button">Импорт JSON</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" style="display:none;" />
+      <span class="watermark">By Termitnov</span>
+    </section>
+  </div>
+
+  <nav class="tabbar">
+    <button class="active" data-tab="quiz" type="button">Тест</button>
+    <button data-tab="errors" type="button">Ошибки (<span id="errCount">0</span>)</button>
+    <button data-tab="settings" type="button">Настройки</button>
+  </nav>
+
+  <script>
+    const QUESTIONS = [
+      { id: 1, q: "1. Латинский язык является:", opts: ["разговорным языком", "семитским языком", "тюркским языком", "живым языком", "мертвым языком"], ans: 4 },
+      { id: 2, q: "2. Укажите, к какому периоду восходят первые сведения о латинском языке:", opts: ["1 в. до н. э.", "1 тыс. н. э.", "1 тыс. до н. э.", "2 тыс. до н. э.", "1 в. н. э."], ans: 2 },
+      { id: 3, q: "3. Назовите, какой город стал центром объединения италийских племен:", opts: ["Афины", "Рим", "Вавилон", "Неаполь", "Фивы"], ans: 1 },
+      { id: 4, q: "4. Назовите государство, государственным языком которого был латинский язык:", opts: ["Италия", "Греция", "Римская империя", "Франкское королевство", "Испания"], ans: 2 },
+      { id: 5, q: "5. Назовите, когда образовалась Римская империя:", opts: ["к концу 1-го века до н. э.", "к началу 1-го века до н. э.", "к концу 2-го века н. э.", "начало 1 тысячелетия до н. э.", "начало 1 тысячелетия н. э."], ans: 1 },
+      { id: 6, q: "6. Укажите, какую территорию занимала Римская империя:", opts: ["от современной Греции на востоке до современной Испании на западе", "от современной Болгарии на востоке до современной Франции на западе", "от современной Румынии на востоке до современной Португалии на западе", "от современной Румынии на востоке до современной Испании на западе", "от современной Италии на востоке до современной Португалии на западе"], ans: 2 },
+      { id: 7, q: "7. Укажите, какой язык был государственным в Римской империи:", opts: ["греческий", "латинский", "итальянский", "испанский", "португальский"], ans: 1 },
+      { id: 8, q: "8. Укажите время, с которого латинский язык в качестве живого разговорного языка перестал функционировать и считается мертвым:", opts: ["III-VI вв. н. э.", "с конца VI в. н. э.", "I-II вв. н. э.", "с конца III в. н. э.", "с конца V в. н. э."], ans: 1 },
+      { id: 9, q: "9. Укажите, какой язык развился на территории Апеннинского полуострова в результате изменения латинского языка:", opts: ["испанский", "французский", "итальянский", "румынский", "греческий"], ans: 2 },
+      { id: 10, q: "10. Укажите, какое обобщающее название носят языки, развившиеся в результате исторического изменения латинского языка:", opts: ["индоевропейские языки", "германские языки", "романские языки", "англосаксонские языки", "семитские языки"], ans: 2 },
+      { id: 11, q: "11. Укажите, как называется алфавит, которым пользуется большинство государств Западной Европы:", opts: ["английский алфавит", "немецкий алфавит", "латинский алфавит", "кириллический алфавит", "глаголица"], ans: 2 },
+      { id: 12, q: "12. Укажите основную сферу использования латинского языка в настоящее время:", opts: ["язык межгосударственного общения", "разговорный язык", "источник образования международной общественно-политической и научной терминологии", "язык художественной литературы", "язык научного общения"], ans: 2 },
+      { id: 13, q: "13. Укажите, где на территории Европы медицина сформировалась как наука:", opts: ["в Средиземноморье", "в Древней Италии", "в Древней Греции", "в Древнем Риме", "в Египте"], ans: 2 },
+      { id: 14, q: "14. Укажите, в какой период медицина как наука выделилась в самостоятельную отрасль:", opts: ["VI в. до н. э.", "I в. до н. э.", "I тысячелетие до н. э.", "I в. н. э.", "VI в. н. э."], ans: 0 },
+      { id: 15, q: "15. Укажите, на каком языке были написаны первые известные в Европе труды по медицине:", opts: ["на латинском", "на финикийском", "на греческом", "на италийском", "на английском"], ans: 2 },
+      { id: 16, q: "16. Укажите, кто в Древней Греции считался богом врачевания:", opts: ["Гиппократ", "Асклепий", "Дионис", "Аполлон", "Вакх"], ans: 1 },
+      { id: 17, q: "17. Укажите, как можно охарактеризовать первые медицинские школы Древней Греции:", opts: ["народные школы", "семейные школы", "государственные школы", "городские школы", "медицинские школы"], ans: 1 },
+      { id: 18, q: "18. Укажите, к какой медицинской школе Древней Греции принадлежал Гиппократ:", opts: ["Кротонская медицинская школа", "Книдская медицинская школа", "Косская медицинская школа", "Александрийская медицинская школа", "Афинская медицинская школа"], ans: 2 },
+      { id: 19, q: "19. Укажите, кто первым изложил свой медицинский опыт в письменном виде:", opts: ["Авиценна", "Гален", "Цельс", "Гиппократ", "Пифагор"], ans: 3 },
+      { id: 20, q: "20. Укажите, как называлось собрание медицинских сочинений Гиппократа и его учеников:", opts: ["«О медицине»", "«О назначении частей человеческого тела»", "«Гиппократов сборник»", "«Об анатомии»", "«Канон врачебной науки»"], ans: 2 },
+      { id: 21, q: "21. Укажите, в работах каких медиков появились искусственно созданные слова для обозначения специальных медицинских понятий:", opts: ["римских", "александрийских", "греческих", "арабских", "итальянских"], ans: 1 },
+      { id: 22, q: "22. Назовите наиболее известных представителей Александрийской медицинской школы:", opts: ["Демокед и Алкмеон", "Алкмеон и Эмпедокл", "Герофил и Эразистрат", "Алкмеон и Герофил", "Эразистрат и Алкмеон"], ans: 2 },
+      { id: 23, q: "23. Укажите, какие научные и культурные достижения более всего оказали влияние на развитие Римской империи:", opts: ["достижения Древнего Египта", "достижения Древней Греции", "достижения Месопотамии", "достижения Вавилона", "достижения Ближнего Востока"], ans: 1 },
+      { id: 24, q: "24. Отметьте, кто были первые римские профессиональные врачи:", opts: ["греки-рабы из числа военнопленных", "египтяне", "ассирийцы", "вавилоняне", "арабы"], ans: 0 },
+      { id: 25, q: "25. Укажите, кто является первым разработчиком научной латинской медицинской терминологии:", opts: ["Гиппократ", "Авл Корнелий Цельс", "Клавдий Гален", "Авиценна", "Эразм Роттердамский"], ans: 1 },
+      { id: 26, q: "26. Назовите основной медицинский труд Авла Корнелия Цельса, дошедший до нас:", opts: ["«De medicina» («О медицине»)", "«Corpus Hippocraticum»", "«О назначении частей человеческого тела»", "«Канон врачебной науки»", "«Анатомические таблицы»"], ans: 0 },
+      { id: 27, q: "27. Работа Авла Корнелия Цельса по совершенствованию медицинской терминологии заложила традицию использования:", opts: ["латинского языка", "греческого языка", "двуязычной греко-латинской основы", "арабского языка", "родного языка"], ans: 2 },
+      { id: 28, q: "28. Укажите, кто разработал методику использования растительного сырья для получения лекарственных настоек, экстрактов, отваров:", opts: ["Гиппократ", "Авл Корнелий Цельс", "Клавдий Гален", "Авиценна", "Эразм Роттердамский"], ans: 2 },
+      { id: 29, q: "29. Укажите имя известнейшего врача античной и послеантичной медицины, чьи исследования в области анатомии и физиологии человека оставались непререкаемыми несколько столетий:", opts: ["Гиппократ", "Авл Корнелий Цельс", "Клавдий Гален", "Авиценна", "Эразм Роттердамский"], ans: 2 },
+      { id: 30, q: "30. Укажите, какое название носят лекарственные препараты, получаемые методом физико-химической обработки природного сырья:", opts: ["растительные препараты", "галеновы препараты", "гиппократовы препараты", "антибиотики", "гомеопатические препараты"], ans: 1 },
+      { id: 31, q: "31. Укажите, где наиболее активно развивалась медицина в период Средневековья:", opts: ["в европейских странах", "в арабских странах", "во Франции", "в Англии", "в славянских странах"], ans: 1 },
+      { id: 32, q: "32. Укажите имя известнейшего врача, чей труд «Канон врачебной науки» был в Европе основным медицинским пособием с XII по XVI вв.:", opts: ["Гиппократ", "Авл Корнелий Цельс", "Клавдий Гален", "Авиценна", "Эразм Роттердамский"], ans: 3 },
+      { id: 33, q: "33. Укажите, на какой язык был переведен труд «Канон врачебной науки» Абу Ибн Синны, который был основным пособием при изучении медицины в Европе XII-XVI вв.:", opts: ["итальянский язык", "английский язык", "латинский язык", "греческий язык", "французский язык"], ans: 2 },
+      { id: 34, q: "34. Укажите название труда Абу Ибн Синны, который был основным пособием при изучении медицины в Европе XII-XVI вв.:", opts: ["«De medicina» («О медицине»)", "«Corpus Hippocraticum»", "«О назначении частей человеческого тела»", "«Канон врачебной науки»", "«Анатомические таблицы»"], ans: 3 },
+      { id: 35, q: "35. Укажите, кто является автором «Анатомических таблиц» и капитального сочинения «О строении человеческого тела»:", opts: ["Андреас Везалий", "Авл Корнелий Цельс", "Клавдий Гален", "Авиценна", "Эразм Роттердамский"], ans: 0 },
+      { id: 36, q: "36. Укажите, язык чьих сочинений брал за основу Андреас Везалий:", opts: ["Гиппократа Косского", "Авла Корнелия Цельса", "Авиценны", "Клавдия Галена", "Леонардо да Винчи"], ans: 1 },
+      { id: 37, q: "37. Новым этапом развития европейской науки, и в том числе научных исследований в медицине после многовекового господства церковных догм является:", opts: ["послеантичный период", "эпоха Возрождения", "позднее средневековье", "XIX в.", "XX в."], ans: 1 },
+      { id: 38, q: "38. Укажите, какой период окончательно укрепил латинский язык как язык высшей школы, международный язык науки:", opts: ["послеантичный период", "эпоха Возрождения", "позднее средневековье", "XIX в.", "XX в."], ans: 1 },
+      { id: 39, q: "39. Применяемое сейчас произношение и написание слов греческого происхождения в латинской транскрипции разработал европейский гуманист:", opts: ["Леонардо да Винчи", "Боккаччо", "Томас Мор", "Эразм Роттердамский", "Томмазо Кампанелла"], ans: 3 },
+      { id: 40, q: "40. Основы научной иллюстрации анатомических атласов заложил:", opts: ["Леонардо да Винчи", "Боккаччо", "Томас Мор", "Эразм Роттердамский", "Томмазо Кампанелла"], ans: 0 },
+      { id: 41, q: "41. Укажите, до какого периода латынь оставалась международным языком в биологии и медицине:", opts: ["до XVIII в.", "до XVI в.", "до XIV в.", "до 1657-1658 гг.", "до 1687 г."], ans: 0 },
+      { id: 42, q: "42. Укажите, когда началось распространение латинского языка на землях восточных славян:", opts: ["с XVIII в.", "с XVI в.", "с XIV в.", "с 1657-1658 гг.", "с 1687 г."], ans: 2 },
+      { id: 43, q: "43. Укажите, какой язык использовался в ВКЛ в дипломатической переписке, а также в юридическом и государственно-административном делопроизводстве:", opts: ["старобелорусский язык", "древнерусский язык", "латинский язык", "английский язык", "греческий язык"], ans: 2 },
+      { id: 44, q: "44. Укажите, кто впервые перевел на русский язык работу Везалия «О строении человеческого тела»:", opts: ["Ф. Скорина", "Е. Славинецкий", "М. Ломоносов", "Н. И. Пирогов", "И. Е. Дядьковский"], ans: 1 },
+      { id: 45, q: "45. Укажите, где получил медицинское образование Ф. Скорина:", opts: ["в Салерно", "в Падуанском университете", "в Краковском университете", "в Оксфорде", "в Вильне"], ans: 1 },
+      { id: 46, q: "46. Укажите, на каком языке написана «Песня о зубре» М. Гусовского:", opts: ["на старобелорусском", "на классическом латинском", "на греческом", "на английском", "на русском"], ans: 1 },
+      { id: 47, q: "47. Укажите, кто является автором стихотворного произведения на классической латыни «Песня о зубре»?", opts: ["С. Будный", "М. Гусовский", "В. Тяпинский", "Ф. Скорина", "М. Ломоносов"], ans: 1 },
+      { id: 48, q: "48. Укажите, в какой период активно формируется русская научная медицинская терминология?", opts: ["XVI в.", "XVIII-XIX вв.", "XX в.", "Средние века", "XVII в."], ans: 1 },
+      { id: 49, q: "49. Укажите, какую функцию в современном мире выполняют древнегреческий и латинский языки:", opts: ["коммуникативную", "терминообразования", "общеобразовательную", "познавательную", "культурно-просветительскую"], ans: 1 }
+    ];
+
+    const STORAGE_KEY = "latin_theme1_quiz_v1";
+    const LETTERS = ["а", "б", "в", "г", "д"];
+
+    const safeStorage = {
+      get() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
+        catch { return null; }
+      },
+      set(val) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(val)); }
+        catch {}
+      }
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildDeck(mode, customIds = null, shuffleOpts = true) {
+      let base = customIds
+        ? QUESTIONS.filter(q => customIds.includes(q.id))
+        : QUESTIONS.slice();
+      base = shuffle(base);
+      if (mode === "slice" && !customIds) base = base.slice(0, 20);
+      return base.map(q => {
+        const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+        const ordered = shuffleOpts ? shuffle(pairs) : pairs;
+        return { id: q.id, q: q.q, opts: ordered, picked: null, correct: null };
+      });
+    }
+
+    const saved = safeStorage.get();
+    let state = saved || {
+      mode: "all",
+      shuffleOpts: true,
+      autoNext: false,
+      deck: buildDeck("all", null, true),
+      index: 0,
+      right: 0,
+      answered: 0,
+      errors: {}
+    };
+
+    if (!Array.isArray(state.deck) || state.deck.length === 0) {
+      state.deck = buildDeck("all", null, true);
+      state.index = 0;
+    }
+
+    function save() { safeStorage.set(state); }
+
+    function renderQuiz() {
+      const deck = state.deck;
+      if (state.index >= deck.length) state.index = Math.max(0, deck.length - 1);
+      const item = deck[state.index];
+
+      document.getElementById("modeAll").classList.toggle("active", state.mode === "all");
+      document.getElementById("modeSlice").classList.toggle("active", state.mode === "slice");
+      document.getElementById("counterText").textContent = `Вопрос ${state.index + 1} из ${deck.length}`;
+      document.getElementById("scorePill").textContent = `${state.right}/${state.answered} верно`;
+      document.getElementById("progressBar").style.width = `${((state.index + (item.picked !== null ? 1 : 0)) / deck.length) * 100}%`;
+      document.getElementById("qText").textContent = item.q;
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        if (item.picked !== null) {
+          if (opt.isCorrect) btn.classList.add("correct");
+          else if (i === item.picked) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="opt-key">${LETTERS[i] || i + 1}</span><span>${opt.text}</span>`;
+        btn.disabled = item.picked !== null;
+        btn.addEventListener("click", () => pickOption(i));
+        box.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback";
+      if (item.picked !== null) {
+        const rightText = item.opts.find(o => o.isCorrect)?.text || "";
+        if (item.correct) {
+          fb.classList.add("show", "ok");
+          fb.textContent = "Верно.";
+        } else {
+          fb.classList.add("show", "bad");
+          fb.textContent = `Неверно. Правильный ответ: ${rightText}`;
+        }
+      }
+
+      document.getElementById("nextBtn").textContent =
+        state.index + 1 >= deck.length ? "Начать новый круг" : "Следующий вопрос";
+      renderErrorsBadge();
+    }
+
+    function pickOption(i) {
+      const item = state.deck[state.index];
+      if (item.picked !== null) return;
+      item.picked = i;
+      item.correct = Boolean(item.opts[i].isCorrect);
+      state.answered += 1;
+      if (item.correct) {
+        state.right += 1;
+      } else {
+        const prev = state.errors[item.id] || { id: item.id, count: 0 };
+        prev.count += 1;
+        state.errors[item.id] = prev;
+      }
+      save();
+      renderQuiz();
+      if (state.autoNext && item.correct) {
+        setTimeout(() => nextQuestion(), 450);
+      }
+    }
+
+    function nextQuestion() {
+      if (state.index + 1 < state.deck.length) {
+        state.index += 1;
+        save();
+        renderQuiz();
+      } else {
+        restartDeck(true);
+      }
+    }
+
+    function restartDeck(reshuffle = true) {
+      const ids = state.deck.map(d => d.id);
+      const base = reshuffle ? shuffle(ids) : ids;
+      state.deck = base.map(id => {
+        const q = QUESTIONS.find(x => x.id === id);
+        const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+        return { id: q.id, q: q.q, opts: state.shuffleOpts ? shuffle(pairs) : pairs, picked: null, correct: null };
+      });
+      state.index = 0;
+      state.right = 0;
+      state.answered = 0;
+      save();
+      renderQuiz();
+    }
+
+    function resetAll(mode = state.mode) {
+      state.mode = mode;
+      state.deck = buildDeck(mode, null, state.shuffleOpts);
+      state.index = 0;
+      state.right = 0;
+      state.answered = 0;
+      state.errors = {};
+      save();
+      renderQuiz();
+      renderErrorsPanel();
+    }
+
+    function renderErrorsBadge() {
+      const count = Object.keys(state.errors).length;
+      document.getElementById("errCount").textContent = String(count);
+    }
+
+    function renderErrorsPanel() {
+      const entries = Object.values(state.errors).sort((a, b) => b.count - a.count);
+      const list = document.getElementById("errorsList");
+      const summary = document.getElementById("errorsSummary");
+      const retryBtn = document.getElementById("retryErrorsBtn");
+      list.innerHTML = "";
+
+      if (!entries.length) {
+        summary.textContent = "Ошибок пока нет.";
+        retryBtn.style.display = "none";
+        return;
+      }
+
+      summary.textContent = `Вопросов с ошибками: ${entries.length}`;
+      retryBtn.style.display = "block";
+      entries.forEach(e => {
+        const q = QUESTIONS.find(x => x.id === e.id);
+        if (!q) return;
+        const div = document.createElement("div");
+        div.className = "err-item";
+        div.innerHTML = `<div><strong>${q.q}</strong></div><div style="color:var(--ok);margin-top:4px;">Ответ: ${q.opts[q.ans]}</div><div style="color:var(--muted);font-size:12px;">Ошибок: ${e.count}</div>`;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("modeAll").addEventListener("click", () => resetAll("all"));
+    document.getElementById("modeSlice").addEventListener("click", () => resetAll("slice"));
+    document.getElementById("resetBtn").addEventListener("click", () => restartDeck(true));
+    document.getElementById("resetTopBtn").addEventListener("click", () => resetAll(state.mode));
+    document.getElementById("shuffleBtn").addEventListener("click", () => restartDeck(true));
+    document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+
+    document.getElementById("retryErrorsBtn").addEventListener("click", () => {
+      const ids = Object.keys(state.errors).map(Number);
+      if (!ids.length) return;
+      state.deck = buildDeck("all", ids, state.shuffleOpts);
+      state.index = 0;
+      state.right = 0;
+      state.answered = 0;
+      save();
+      switchTab("quiz");
+      renderQuiz();
+    });
+
+    const optsToggle = document.getElementById("shuffleOptsToggle");
+    const autoToggle = document.getElementById("autoNextToggle");
+    optsToggle.checked = Boolean(state.shuffleOpts);
+    autoToggle.checked = Boolean(state.autoNext);
+
+    optsToggle.addEventListener("change", () => {
+      state.shuffleOpts = optsToggle.checked;
+      save();
+      restartDeck(false);
+    });
+    autoToggle.addEventListener("change", () => {
+      state.autoNext = autoToggle.checked;
+      save();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "latin_theme1_progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed && Array.isArray(parsed.deck)) {
+          state = parsed;
+          save();
+          renderQuiz();
+          renderErrorsPanel();
+        }
+      } catch {}
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("quizView").style.display = tab === "quiz" ? "block" : "none";
+      document.getElementById("errorsView").classList.toggle("active", tab === "errors");
+      document.getElementById("settingsView").classList.toggle("active", tab === "settings");
+      if (tab === "errors") renderErrorsPanel();
+    }
+
+    document.querySelectorAll(".tabbar button").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    renderQuiz();
+    renderErrorsPanel();
+  </script>
+</body>
+</html>
